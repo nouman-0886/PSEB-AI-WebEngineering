@@ -1,0 +1,12 @@
+<h1>Courses in {{ city|title }}</h1>
+<p>Total courses: {{ courses|length }}</p>
+<ul>
+{% for course in courses %}
+  <li>{{ course.name|upper }} ({{ course.weeks }} weeks)
+    {% if course.fee == 0 %} <b>Free</b>
+    {% else %} Rs {{ course.fee }} {% endif %}
+  </li>
+{% empty %}
+  <li>No courses yet.</li>
+{% endfor %}
+</ul>
