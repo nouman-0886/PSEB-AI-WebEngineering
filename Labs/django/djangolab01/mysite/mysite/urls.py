@@ -25,5 +25,4 @@ urlpatterns = [
     path("contact/", views.contact, name="contact"),
 
     path("courses/", views.courses, name="courses"),
-    
 ]
