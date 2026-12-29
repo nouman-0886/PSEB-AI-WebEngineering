@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Songs</title>
+</head>
+<body>
+    <h1>All Songs</h1>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>Song Name</th>
+                <th>Singer</th>
+                <th>Album</th>
+                <th>Duration</th>
+                <th>Genre</th>
+                <th>Release Year</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for song in songs %}
+            <tr>
+                <td>{{ song.song_name }}</td>
+                <td>{{ song.singer }}</td>
+                <td>{{ song.album }}</td>
+                <td>{{ song.duration }}</td>
+                <td>{{ song.genre }}</td>
+                <td>{{ song.release_year }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">Abhi koi song add nahi kiya gaya.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
