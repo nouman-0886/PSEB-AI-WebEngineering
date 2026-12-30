@@ -1,0 +1,312 @@
+{% extends "base.html" %} {% block title %}Products - MyMart{% endblock title %}
+{% block content %}
+<style>
+  .products-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    font-family:
+      -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  /* Page Header */
+  .products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid #e5e7eb;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .products-header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #111827;
+    margin: 0 0 0.35rem;
+    letter-spacing: -0.5px;
+  }
+
+  .products-header p {
+    color: #6b7280;
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  .product-count {
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+  }
+
+  /* Responsive Product Grid */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 1.75rem;
+  }
+
+  /* Individual Product Card */
+  .product-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px -8px rgba(17, 24, 39, 0.12);
+    border-color: #d1d5db;
+  }
+
+  /* Image Wrapper */
+  .product-image-wrap {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    background: #f9fafb;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+
+  .product-card:hover .product-image-wrap img {
+    transform: scale(1.05);
+  }
+
+  .no-image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: #9ca3af;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  /* Stock Badge on Top Right */
+  .stock-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+
+  .stock-in {
+    background: rgba(236, 253, 245, 0.92);
+    color: #059669;
+    border: 1px solid #a7f3d0;
+  }
+
+  .stock-out {
+    background: rgba(254, 242, 242, 0.92);
+    color: #dc2626;
+    border: 1px solid #fecaca;
+  }
+
+  /* Card Content */
+  .product-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .product-category {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #2563eb;
+    margin-bottom: 0.35rem;
+  }
+
+  .product-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 0.75rem;
+    line-height: 1.4;
+  }
+
+  .product-footer {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .product-price {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #111827;
+  }
+
+  .product-price span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #6b7280;
+    margin-right: 2px;
+  }
+
+  .btn-add-cart {
+    background: #111827;
+    color: #ffffff;
+    border: none;
+    padding: 0.55rem 1rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition:
+      background 0.2s ease,
+      transform 0.1s ease;
+    text-decoration: none;
+  }
+
+  .btn-add-cart:hover {
+    background: #2563eb;
+  }
+
+  .btn-add-cart:disabled {
+    background: #e5e7eb;
+    color: #9ca3af;
+    cursor: not-allowed;
+  }
+
+  /* Empty State */
+  .empty-products {
+    text-align: center;
+    padding: 4rem 1.5rem;
+    background: #f9fafb;
+    border: 1px dashed #d1d5db;
+    border-radius: 16px;
+    color: #6b7280;
+  }
+</style>
+
+<section class="products-section">
+  <!-- Header -->
+  <div class="products-header">
+    <div>
+      <h1>Explore Our Products</h1>
+      <p>
+        Discover curated quality essentials crafted for your everyday lifestyle.
+      </p>
+    </div>
+    <span class="product-count">{{ products|length }} Items Available</span>
+  </div>
+
+  <!-- Products Grid -->
+  {% if products %}
+  <div class="products-grid">
+    {% for product in products %}
+    <a href="{% url 'product_detail' product.pk %}" style="text-decoration: none">
+      <div class="product-card">
+        <!-- Product Image & Stock Pill -->
+        <div class="product-image-wrap">
+          {% if product.image %}
+          <img src="{{ product.image.url }}" alt="{{ product.name }}" />
+          {% else %}
+          <div class="no-image-placeholder">
+            <svg
+              width="36"
+              height="36"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span>No Image Available</span>
+          </div>
+          {% endif %} {% if product.stock > 0 %}
+          <span class="stock-badge stock-in"
+            >In Stock ({{ product.stock }})</span
+          >
+          {% else %}
+          <span class="stock-badge stock-out">Out of Stock</span>
+          {% endif %}
+        </div>
+
+        <!-- Product Details -->
+        <div class="product-body">
+          {% if product.category %}
+          <span class="product-category">{{ product.category }}</span>
+          {% endif %}
+
+          <h3 class="product-title">{{ product.name }}</h3>
+
+          <div class="product-footer">
+            <div class="product-price"><span>Rs.</span>{{ product.price }}</div>
+
+            {% if product.stock > 0 %}
+            <button type="button" class="btn-add-cart">
+              <svg
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"
+                ></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+              Add
+            </button>
+            {% else %}
+            <button type="button" class="btn-add-cart" disabled>
+              Sold Out
+            </button>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-products">
+    <h3>No products found</h3>
+    <p>Add some products from the Django Admin panel to see them here.</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock content %}
