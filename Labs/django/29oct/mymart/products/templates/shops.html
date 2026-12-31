@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}All Shops - MyMart{% endblock title %}
+
+{% block content %}
+<style>
+  .shops-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .shops-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid #e5e7eb;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .shops-header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #111827;
+    margin: 0 0 0.3rem;
+  }
+  .shops-header p {
+    color: #6b7280;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .btn-create-shop {
+    background: #2563eb;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.65rem 1.25rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background 0.2s ease;
+  }
+  .btn-create-shop:hover {
+    background: #1d4ed8;
+  }
+  .shops-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.75rem;
+  }
+  .shop-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .shop-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -8px rgba(17, 24, 39, 0.1);
+  }
+  .shop-logo {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e5e7eb;
+    margin-bottom: 1rem;
+    background: #f3f4f6;
+  }
+  .shop-logo-placeholder {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 1.75rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+  .shop-card h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #111827;
+  }
+  .shop-owner {
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin-bottom: 0.75rem;
+  }
+  .shop-desc {
+    font-size: 0.88rem;
+    color: #4b5563;
+    line-height: 1.5;
+    margin: 0 0 1.25rem;
+  }
+  .btn-visit {
+    margin-top: auto;
+    width: 100%;
+    background: #111827;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.65rem 1rem;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background 0.2s ease;
+  }
+  .btn-visit:hover {
+    background: #2563eb;
+  }
+</style>
+
+<section class="shops-section">
+  <div class="shops-header">
+    <div>
+      <h1>Official Shops</h1>
+      <p>Browse verified sellers and explore their product collections.</p>
+    </div>
+    {% if user.is_authenticated %}
+      {% if user.shop %}
+        <a href="{% url 'add_product' %}" class="btn-create-shop">+ Add Product</a>
+      {% else %}
+        <a href="{% url 'create_shop' %}" class="btn-create-shop">+ Open Your Shop</a>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  {% if shops %}
+    <div class="shops-grid">
+      {% for shop in shops %}
+        <div class="shop-card">
+          {% if shop.logo %}
+            <img src="{{ shop.logo.url }}" alt="{{ shop.name }}" class="shop-logo">
+          {% else %}
+            <div class="shop-logo-placeholder">{{ shop.name|slice:":1"|upper }}</div>
+          {% endif %}
+
+          <h3>{{ shop.name }}</h3>
+          <span class="shop-owner">Owner: @{{ shop.owner.username }}</span>
+          <p class="shop-desc">{{ shop.description|truncatewords:18|default:"Quality products store on MyMart." }}</p>
+
+          <a href="{% url 'shop_detail' shop.pk %}" class="btn-visit">Visit Shop</a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p style="text-align: center; color: #6b7280; padding: 3rem;">No shops created yet.</p>
+  {% endif %}
+</section>
+{% endblock content %}

@@ -1,7 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
 
-# Create your models here.
 class Shop(models.Model):
     owner = models.OneToOneField(User, on_delete=models.CASCADE, related_name='shop')
     name = models.CharField(max_length=200)
@@ -9,8 +8,7 @@ class Shop(models.Model):
     logo = models.ImageField(upload_to='shops/', blank=True, null=True)
 
     def __str__(self):
-        return self().name
-
+        return self.name
 
 
 class Products(models.Model):
@@ -22,9 +20,7 @@ class Products(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     image = models.ImageField(upload_to='product/', blank=True)
     category = models.CharField(max_length=100, blank=True)
-    updated_at = models.DateTimeField(auto_now_add=True)
-    # slug = models.SlugField(unique=True)
-
+    updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return self.name

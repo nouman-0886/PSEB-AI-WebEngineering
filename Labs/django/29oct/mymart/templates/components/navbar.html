@@ -182,36 +182,45 @@
         </a>
       </li>
       <li>
+        <a href="{% url 'products' %}" class="{% if request.resolver_match.url_name == 'products' %}active{% endif %}">
+          Products
+        </a>
+      </li>
+      <li>
+        <a href="{% url 'shop_list' %}" class="{% if request.resolver_match.url_name == 'shop_list' %}active{% endif %}">
+          Shops
+        </a>
+      </li>
+      {% if user.is_authenticated %}
+        {% if user.shop %}
+          <li>
+            <a href="{% url 'add_product' %}" class="{% if request.resolver_match.url_name == 'add_product' %}active{% endif %}">
+              Add Product
+            </a>
+          </li>
+        {% else %}
+          <li>
+            <a href="{% url 'create_shop' %}" class="{% if request.resolver_match.url_name == 'create_shop' %}active{% endif %}">
+              Create Shop
+            </a>
+          </li>
+        {% endif %}
+      {% endif %}
+      <li>
         <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">
           About
         </a>
       </li>
       <li>
-        <a href="{% url 'products' %}" class="{% if request.resolver_match.url_name == 'products' %}active{% endif %}">
-          Products
-        </a>
-      </li>
-      {% if user.is_authenticated %}
-      <li>
-        <a href="{% url 'add_product' %}" class="{% if request.resolver_match.url_name == 'product' %}active{% endif %}">
-          New Produt
-        </a>
-      {% endif %}
-      <li>
         <a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">
           Contact
-        </a>
-      </li>
-      <li>
-        <a href="{% url 'shop_list' %}" class="{% if request.resolver_match.url_name == 'shop' %}active{% endif %}">
-          Shop
         </a>
       </li>
     </ul>
 
     <!-- Search, Cart & User Actions -->
     <div class="nav-actions">
-      <form class="search-box" action="#" method="get">
+      <form class="search-box" action="{% url 'products' %}" method="get">
         <svg width="16" height="16" fill="none" stroke="#6b7280" stroke-width="2" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="8"></circle>
           <path d="M21 21l-4.35-4.35"></path>
@@ -229,8 +238,18 @@
         <span class="cart-badge">0</span>
       </a>
 
-      <!-- Sign In CTA -->
-      <a href="login/" class="btn-signin">Sign In</a>
+      <!-- Sign In / Logout Button -->
+      {% if user.is_authenticated %}
+        <form action="{% url 'logout' %}" method="POST" style="margin: 0;">
+          {% csrf_token %}
+          <button type="submit" class="btn-signin" style="border: none; cursor: pointer;">
+            Logout
+          </button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}" class="btn-signin">Sign In</a>
+      {% endif %}
     </div>
   </div>
 </nav>
+
