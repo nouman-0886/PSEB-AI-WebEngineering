@@ -16,6 +16,10 @@ def product_detail(request, pk):
 
 @login_required
 def create_shop(request):
+    
+    if hasattr(request.user, 'shop'):
+     return redirect('add_product')
+    
     if request.method == "POST":
         form = ShopForm(request.POST, request.FILES)
         if form.is_valid():
@@ -54,5 +58,5 @@ def shop_list(request):
 
 def shop_detail(request, pk):
     shop = get_object_or_404(Shop, pk=pk)
-    products = Products.objects.filter(shop=shop)
+    products = Shop.objects.filter(shop=shop)
     return render(request, 'shop_detail.html', {'shop': shop, 'products': products})
