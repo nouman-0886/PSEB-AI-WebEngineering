@@ -30,19 +30,21 @@ def create_shop(request):
 
 @login_required
 def add_product(request):
-    if not hasattr(request.user, 'shop'):
+    if not request.user.shops.exists():
         return redirect('create_shop')
 
     if request.method == 'POST':
         form = ProductForm(request.POST, request.FILES)
         if form.is_valid():
-            product = form.save(commit=False)
-            product.shop = request.user.shop
-            product.save()
+            form.save()
             return redirect('products')
     else:
         form = ProductForm()
+    
+    # Dropdown mein sirf current user ki apni shops show karein
+    form.fields['shop'].queryset = request.user.shops.all()
     return render(request, 'add_product.html', {'form': form})
+
 
 
 def shop_list(request):

@@ -14,6 +14,6 @@ class ProductForm(forms.ModelForm):
     class Meta:
         model = Products
         fields = [
-            'name', 'description', 'price', 'image', 'category', 'stock'
+            'shop','name', 'description', 'price', 'image', 'category', 'stock'
         ]
 

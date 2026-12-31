@@ -6,7 +6,8 @@
     background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid #e5e7eb;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family:
+      -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
 
   .nav-container {
@@ -118,7 +119,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background 0.2s ease, color 0.2s ease;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
     text-decoration: none;
   }
 
@@ -151,7 +154,9 @@
     font-weight: 600;
     padding: 0.5rem 1.1rem;
     border-radius: 999px;
-    transition: background 0.2s ease, transform 0.1s ease;
+    transition:
+      background 0.2s ease,
+      transform 0.1s ease;
   }
 
   .btn-signin:hover {
@@ -170,49 +175,67 @@
 <nav class="mymart-navbar">
   <div class="nav-container">
     <!-- Brand Logo -->
-    <a href="{% url 'home' %}" class="nav-logo">
-      My<span>Mart</span>.
-    </a>
+    <a href="{% url 'home' %}" class="nav-logo"> My<span>Mart</span>. </a>
 
     <!-- Navigation Links -->
     <ul class="nav-links">
       <li>
-        <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+        <a
+          href="{% url 'home' %}"
+          class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+        >
           Home
         </a>
       </li>
       <li>
-        <a href="{% url 'products' %}" class="{% if request.resolver_match.url_name == 'products' %}active{% endif %}">
+        <a
+          href="{% url 'products' %}"
+          class="{% if request.resolver_match.url_name == 'products' %}active{% endif %}"
+        >
           Products
         </a>
       </li>
       <li>
-        <a href="{% url 'shop_list' %}" class="{% if request.resolver_match.url_name == 'shop_list' %}active{% endif %}">
+        <a
+          href="{% url 'shop_list' %}"
+          class="{% if request.resolver_match.url_name == 'shop_list' %}active{% endif %}"
+        >
           Shops
         </a>
       </li>
       {% if user.is_authenticated %}
-        {% if user.shop %}
-          <li>
-            <a href="{% url 'add_product' %}" class="{% if request.resolver_match.url_name == 'add_product' %}active{% endif %}">
-              Add Product
-            </a>
-          </li>
-        {% else %}
-          <li>
-            <a href="{% url 'create_shop' %}" class="{% if request.resolver_match.url_name == 'create_shop' %}active{% endif %}">
-              Create Shop
-            </a>
-          </li>
-        {% endif %}
-      {% endif %}
       <li>
-        <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">
+        <a
+          href="{% url 'create_shop' %}"
+          class="{% if request.resolver_match.url_name == 'create_shop' %}active{% endif %}"
+        >
+          Create Shop
+        </a>
+      </li>
+      {% if user.shops.exists %}
+      <li>
+        <a
+          href="{% url 'add_product' %}"
+          class="{% if request.resolver_match.url_name == 'add_product' %}active{% endif %}"
+        >
+          Add Product
+        </a>
+      </li>
+      {% endif %} {% endif %}
+
+      <li>
+        <a
+          href="{% url 'about' %}"
+          class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}"
+        >
           About
         </a>
       </li>
       <li>
-        <a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">
+        <a
+          href="{% url 'contact' %}"
+          class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}"
+        >
           Contact
         </a>
       </li>
@@ -221,16 +244,35 @@
     <!-- Search, Cart & User Actions -->
     <div class="nav-actions">
       <form class="search-box" action="{% url 'products' %}" method="get">
-        <svg width="16" height="16" fill="none" stroke="#6b7280" stroke-width="2" viewBox="0 0 24 24">
+        <svg
+          width="16"
+          height="16"
+          fill="none"
+          stroke="#6b7280"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+        >
           <circle cx="11" cy="11" r="8"></circle>
           <path d="M21 21l-4.35-4.35"></path>
         </svg>
-        <input type="text" name="q" placeholder="Search products..." aria-label="Search products">
+        <input
+          type="text"
+          name="q"
+          placeholder="Search products..."
+          aria-label="Search products"
+        />
       </form>
 
       <!-- Cart Icon -->
       <a href="#" class="icon-btn" aria-label="Shopping Cart">
-        <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg
+          width="21"
+          height="21"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+        >
           <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <path d="M16 10a4 4 0 0 1-8 0"></path>
@@ -240,16 +282,19 @@
 
       <!-- Sign In / Logout Button -->
       {% if user.is_authenticated %}
-        <form action="{% url 'logout' %}" method="POST" style="margin: 0;">
-          {% csrf_token %}
-          <button type="submit" class="btn-signin" style="border: none; cursor: pointer;">
-            Logout
-          </button>
-        </form>
+      <form action="{% url 'logout' %}" method="POST" style="margin: 0">
+        {% csrf_token %}
+        <button
+          type="submit"
+          class="btn-signin"
+          style="border: none; cursor: pointer"
+        >
+          Logout
+        </button>
+      </form>
       {% else %}
-        <a href="{% url 'login' %}" class="btn-signin">Sign In</a>
+      <a href="{% url 'login' %}" class="btn-signin">Sign In</a>
       {% endif %}
     </div>
   </div>
 </nav>
-

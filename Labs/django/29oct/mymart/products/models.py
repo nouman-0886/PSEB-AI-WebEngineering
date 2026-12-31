@@ -2,7 +2,8 @@ from django.db import models
 from django.contrib.auth.models import User
 
 class Shop(models.Model):
-    owner = models.OneToOneField(User, on_delete=models.CASCADE, related_name='shop')
+    # owner = models.OneToOneField(User, on_delete=models.CASCADE, related_name='shop')
+    owner = models.ForeignKey(User, on_delete=models.CASCADE, related_name='shop')
     name = models.CharField(max_length=200)
     description = models.TextField(blank=True)
     logo = models.ImageField(upload_to='shops/', blank=True, null=True)
