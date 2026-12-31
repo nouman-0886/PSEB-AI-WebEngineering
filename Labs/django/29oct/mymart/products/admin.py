@@ -1,8 +1,11 @@
 from django.contrib import admin
-from . models import Products
+from . models import Products, Shop
 from django.utils.html import format_html
 
 # Register your models here.
+
+
+admin.site.register(Shop)
 @admin.register(Products)
 class ProductAdmin(admin.ModelAdmin):
     list_display = ('name', 'description', 'price', 'created_at')

@@ -191,9 +191,20 @@
           Products
         </a>
       </li>
+      {% if user.is_authenticated %}
+      <li>
+        <a href="{% url 'add_product' %}" class="{% if request.resolver_match.url_name == 'product' %}active{% endif %}">
+          New Produt
+        </a>
+      {% endif %}
       <li>
         <a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">
           Contact
+        </a>
+      </li>
+      <li>
+        <a href="{% url 'shop_list' %}" class="{% if request.resolver_match.url_name == 'shop' %}active{% endif %}">
+          Shop
         </a>
       </li>
     </ul>
@@ -219,7 +230,7 @@
       </a>
 
       <!-- Sign In CTA -->
-      <a href="#" class="btn-signin">Sign In</a>
+      <a href="login/" class="btn-signin">Sign In</a>
     </div>
   </div>
 </nav>

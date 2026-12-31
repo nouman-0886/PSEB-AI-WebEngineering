@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account - MyMart{% endblock title %}
+
+{% block content %}
+<style>
+  .auth-section {
+    min-height: calc(100vh - 200px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f9fafb;
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 460px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 12px 30px -10px rgba(17, 24, 39, 0.08);
+  }
+
+  /* Header */
+  .auth-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .auth-brand {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #111827;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    display: inline-block;
+    margin-bottom: 0.75rem;
+  }
+
+  .auth-brand span {
+    color: #2563eb;
+  }
+
+  .auth-header h2 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: #111827;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.4px;
+  }
+
+  .auth-header p {
+    color: #6b7280;
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  /* Django Form Styling (form.as_p) */
+  .auth-form p {
+    margin: 0 0 1.25rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .auth-form label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.4rem;
+  }
+
+  .auth-form input[type="text"],
+  .auth-form input[type="password"],
+  .auth-form input[type="email"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.7rem 0.95rem;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    color: #111827;
+    background: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    outline: none;
+  }
+
+  .auth-form input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+
+  /* Django Help Text & Password Hints */
+  .auth-form .helptext,
+  .auth-form ul:not(.errorlist) {
+    font-size: 0.78rem;
+    color: #6b7280;
+    margin: 0.4rem 0 0;
+    padding-left: 1.1rem;
+    line-height: 1.5;
+  }
+
+  .auth-form .helptext {
+    padding-left: 0;
+  }
+
+  /* Django Validation Errors */
+  .auth-form .errorlist {
+    list-style: none;
+    padding: 0.6rem 0.85rem;
+    margin: 0 0 0.6rem;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    color: #dc2626;
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+
+  /* Submit Button */
+  .btn-auth-submit {
+    width: 100%;
+    background: #111827;
+    color: #ffffff;
+    border: none;
+    padding: 0.85rem 1.25rem;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background 0.2s ease, transform 0.1s ease;
+  }
+
+  .btn-auth-submit:hover {
+    background: #2563eb;
+  }
+
+  /* Footer Link */
+  .auth-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #f3f4f6;
+    font-size: 0.88rem;
+    color: #6b7280;
+  }
+
+  .auth-footer a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .auth-footer a:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<section class="auth-section">
+  <div class="auth-card">
+    <div class="auth-header">
+      <a href="{% url 'home' %}" class="auth-brand">My<span>Mart</span>.</a>
+      <h2>Create an Account</h2>
+      <p>Join MyMart for faster checkout and exclusive member deals.</p>
+    </div>
+
+    <form method="POST" class="auth-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn-auth-submit">Create Account</button>
+    </form>
+
+    <div class="auth-footer">
+      Already have an account? <a href="{% url 'login' %}">Sign In</a>
+    </div>
+  </div>
+</section>
+{% endblock content %}
