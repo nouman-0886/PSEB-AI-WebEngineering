@@ -6,10 +6,8 @@
     background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid #e5e7eb;
-    font-family:
-      -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
-
   .nav-container {
     max-width: 1200px;
     margin: 0 auto;
@@ -19,8 +17,6 @@
     justify-content: space-between;
     gap: 1.5rem;
   }
-
-  /* Brand Logo */
   .nav-logo {
     font-size: 1.5rem;
     font-weight: 800;
@@ -31,21 +27,15 @@
     align-items: center;
     gap: 0.4rem;
   }
-
-  .nav-logo span {
-    color: #2563eb;
-  }
-
-  /* Center Navigation Links */
+  .nav-logo span { color: #2563eb; }
   .nav-links {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 1.6rem;
     list-style: none;
     margin: 0;
     padding: 0;
   }
-
   .nav-links a {
     text-decoration: none;
     color: #4b5563;
@@ -54,12 +44,7 @@
     transition: color 0.2s ease;
     position: relative;
   }
-
-  .nav-links a:hover,
-  .nav-links a.active {
-    color: #111827;
-  }
-
+  .nav-links a:hover, .nav-links a.active { color: #111827; }
   .nav-links a::after {
     content: "";
     position: absolute;
@@ -70,19 +55,12 @@
     background: #2563eb;
     transition: width 0.25s ease;
   }
-
-  .nav-links a:hover::after,
-  .nav-links a.active::after {
-    width: 100%;
-  }
-
-  /* Right Action Icons & Buttons */
+  .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
   .nav-actions {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.75rem;
   }
-
   .search-box {
     display: flex;
     align-items: center;
@@ -90,210 +68,87 @@
     border-radius: 999px;
     padding: 0.4rem 0.9rem;
     border: 1px solid transparent;
-    transition: all 0.2s ease;
   }
-
-  .search-box:focus-within {
-    background: #ffffff;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-  }
-
   .search-box input {
     border: none;
     background: transparent;
     outline: none;
     font-size: 0.875rem;
-    width: 160px;
+    width: 150px;
     color: #111827;
   }
-
-  .icon-btn {
-    position: relative;
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: #374151;
-    padding: 0.4rem;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition:
-      background 0.2s ease,
-      color 0.2s ease;
-    text-decoration: none;
-  }
-
-  .icon-btn:hover {
-    background: #f3f4f6;
-    color: #111827;
-  }
-
-  .cart-badge {
-    position: absolute;
-    top: 0;
-    right: 0;
-    background: #2563eb;
-    color: #ffffff;
-    font-size: 0.7rem;
-    font-weight: 700;
-    width: 17px;
-    height: 17px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
   .btn-signin {
     background: #111827;
     color: #ffffff;
     text-decoration: none;
-    font-size: 0.875rem;
+    font-size: 0.85rem;
     font-weight: 600;
-    padding: 0.5rem 1.1rem;
+    padding: 0.5rem 1.05rem;
     border-radius: 999px;
-    transition:
-      background 0.2s ease,
-      transform 0.1s ease;
+    transition: background 0.2s ease;
+    display: inline-block;
   }
-
-  .btn-signin:hover {
+  .btn-signin:hover { background: #2563eb; }
+  .btn-register {
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+    display: inline-block;
+  }
+  .btn-register:hover {
     background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
   }
-
-  /* Responsive Mobile View */
-  @media (max-width: 768px) {
-    .search-box,
-    .nav-links {
-      display: none;
-    }
+  @media (max-width: 900px) {
+    .search-box, .nav-links { display: none; }
   }
 </style>
 
 <nav class="mymart-navbar">
   <div class="nav-container">
-    <!-- Brand Logo -->
-    <a href="{% url 'home' %}" class="nav-logo"> My<span>Mart</span>. </a>
+    <a href="{% url 'home' %}" class="nav-logo">My<span>Mart</span>.</a>
 
-    <!-- Navigation Links -->
     <ul class="nav-links">
-      <li>
-        <a
-          href="{% url 'home' %}"
-          class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}"
-        >
-          Home
-        </a>
-      </li>
-      <li>
-        <a
-          href="{% url 'products' %}"
-          class="{% if request.resolver_match.url_name == 'products' %}active{% endif %}"
-        >
-          Products
-        </a>
-      </li>
-      <li>
-        <a
-          href="{% url 'shop_list' %}"
-          class="{% if request.resolver_match.url_name == 'shop_list' %}active{% endif %}"
-        >
-          Shops
-        </a>
-      </li>
-      {% if user.is_authenticated %}
-      <li>
-        <a
-          href="{% url 'create_shop' %}"
-          class="{% if request.resolver_match.url_name == 'create_shop' %}active{% endif %}"
-        >
-          Create Shop
-        </a>
-      </li>
-      {% if user.shops.exists %}
-      <li>
-        <a
-          href="{% url 'add_product' %}"
-          class="{% if request.resolver_match.url_name == 'add_product' %}active{% endif %}"
-        >
-          Add Product
-        </a>
-      </li>
-      {% endif %} {% endif %}
+      <li><a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+      <li><a href="{% url 'products' %}" class="{% if request.resolver_match.url_name == 'products' %}active{% endif %}">Products</a></li>
 
-      <li>
-        <a
-          href="{% url 'about' %}"
-          class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}"
-        >
-          About
-        </a>
-      </li>
-      <li>
-        <a
-          href="{% url 'contact' %}"
-          class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}"
-        >
-          Contact
-        </a>
-      </li>
+      {% if user.is_authenticated %}
+        {% if user.shop %}
+          <li><a href="{% url 'add_product' %}" class="{% if request.resolver_match.url_name == 'add_product' %}active{% endif %}">Add Product</a></li>
+          <li><a href="{% url 'shop_detail' user.shop.pk %}" class="{% if request.resolver_match.url_name == 'shop_detail' %}active{% endif %}">My Shop</a></li>
+        {% elif not shop_exists %}
+          <li><a href="{% url 'create_shop' %}" class="{% if request.resolver_match.url_name == 'create_shop' %}active{% endif %}">Create Shop</a></li>
+        {% endif %}
+      {% endif %}
+
+      <li><a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a></li>
+      <li><a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a></li>
     </ul>
 
-    <!-- Search, Cart & User Actions -->
     <div class="nav-actions">
       <form class="search-box" action="{% url 'products' %}" method="get">
-        <svg
-          width="16"
-          height="16"
-          fill="none"
-          stroke="#6b7280"
-          stroke-width="2"
-          viewBox="0 0 24 24"
-        >
+        <svg width="16" height="16" fill="none" stroke="#6b7280" stroke-width="2" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="8"></circle>
           <path d="M21 21l-4.35-4.35"></path>
         </svg>
-        <input
-          type="text"
-          name="q"
-          placeholder="Search products..."
-          aria-label="Search products"
-        />
+        <input type="text" name="q" placeholder="Search products..." aria-label="Search products">
       </form>
 
-      <!-- Cart Icon -->
-      <a href="#" class="icon-btn" aria-label="Shopping Cart">
-        <svg
-          width="21"
-          height="21"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          viewBox="0 0 24 24"
-        >
-          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <path d="M16 10a4 4 0 0 1-8 0"></path>
-        </svg>
-        <span class="cart-badge">0</span>
-      </a>
-
-      <!-- Sign In / Logout Button -->
       {% if user.is_authenticated %}
-      <form action="{% url 'logout' %}" method="POST" style="margin: 0">
-        {% csrf_token %}
-        <button
-          type="submit"
-          class="btn-signin"
-          style="border: none; cursor: pointer"
-        >
-          Logout
-        </button>
-      </form>
+        <form action="{% url 'logout' %}" method="POST" style="margin: 0;">
+          {% csrf_token %}
+          <button type="submit" class="btn-signin" style="border: none; cursor: pointer;">Logout</button>
+        </form>
       {% else %}
-      <a href="{% url 'login' %}" class="btn-signin">Sign In</a>
+        <a href="{% url 'register' %}" class="btn-register">Register</a>
+        <a href="{% url 'login' %}" class="btn-signin">Sign In</a>
       {% endif %}
     </div>
   </div>
